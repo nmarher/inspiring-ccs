@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingeniería en tu bolsillo</title>
+<meta name="claude:search" content="Página para alumnado de 1º de ESO que se abre desde un QR, pensada para despertar el interés por la ciencia y la ingeniería. Incluye una guía para resolver el cubo de Rubik por capas con cronómetro y mezclas, retos para hacer en casa, enlaces a simulaciones y programación, referentes científicos españoles y un test para descubrir qué ingeniería encaja contigo. Estilo colorido inspirado en las caras del cubo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#121212,#f2f2f2);--soft:light-dark(#f3f4f6,#1b1e25);--line:light-dark(#d9dce2,#30343d);--blue:#1e5bd7;--red:#d7263d;--green:#12a150;--yel:#ffd400;--org:#ff7a00;--mute:light-dark(#4a4f59,#b5bac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,5vw,44px);font-weight:800}h3{font-size:19px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--blue);color:#fff}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+#hero h1{font-size:clamp(36px,6.5vw,60px);font-weight:800;margin-bottom:.3em}
+#hero p{font-size:18px;color:#e6edff}
+#hero svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 0 rgba(0,0,0,.18))}
+.tag{display:inline-block;background:var(--yel);color:#121212;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:16px;font-size:14px}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr}#hero svg{max-width:280px}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:600;font-size:15px}
+nav a:hover{background:var(--yel);color:#121212}
+</style>
+<header id="hero" class="band">
+ <div class="in">
+  <div>
+   <span class="tag">Para ti, que has venido a la charla</span>
+   <h1>El cubo que llevas en el llavero es pura ingeniería</h1>
+   <p>Aquí tienes cómo resolverlo, retos para construir en casa, webs para experimentar y gente que cambió el mundo inventando cosas. Pasa, toca y prueba.</p>
+  </div>
+  <svg viewBox="0 0 440 470" role="img" aria-label="Cubo de Rubik colgado de un llavero"><circle cx="220" cy="40" r="26" fill="none" stroke="#e6edff" stroke-width="7"/><rect x="214" y="62" width="12" height="44" rx="5" fill="#c9d4ee"/><polygon points="220.0,37.0 339.5,106.0 339.5,244.0 220.0,313.0 100.5,244.0 100.5,106.0" fill="#111"/><polygon points="220.0,41.1 252.7,60.0 220.0,78.9 187.3,60.0" fill="#ffffff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="335.9,112.2 303.3,131.1 303.3,168.8 335.9,149.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="104.1,112.2 136.7,131.1 136.7,168.8 104.1,149.9" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="180.2,64.1 212.8,83.0 180.2,101.9 147.5,83.0" fill="#ffffff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="335.9,158.2 303.3,177.1 303.3,214.8 335.9,195.9" fill="#ffd400" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="104.1,158.2 136.7,177.1 136.7,214.8 104.1,195.9" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="140.3,87.1 173.0,106.0 140.3,124.9 107.7,106.0" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="335.9,204.2 303.3,223.1 303.3,260.8 335.9,241.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="104.1,204.2 136.7,223.1 136.7,260.8 104.1,241.9" fill="#ff7a00" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="259.8,64.1 292.5,83.0 259.8,101.9 227.2,83.0" fill="#ffd400" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="296.1,135.2 263.4,154.1 263.4,191.8 296.1,172.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="143.9,135.2 176.6,154.1 176.6,191.8 143.9,172.9" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="220.0,87.1 252.7,106.0 220.0,124.9 187.3,106.0" fill="#ffffff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="296.1,181.2 263.4,200.1 263.4,237.8 296.1,218.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="143.9,181.2 176.6,200.1 176.6,237.8 143.9,218.9" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="180.2,110.1 212.8,129.0 180.2,147.9 147.5,129.0" fill="#1e5bd7" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="296.1,227.2 263.4,246.1 263.4,283.8 296.1,264.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="143.9,227.2 176.6,246.1 176.6,283.8 143.9,264.9" fill="#ffffff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="299.7,87.1 332.3,106.0 299.7,124.9 267.0,106.0" fill="#ffffff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="256.3,158.2 223.6,177.1 223.6,214.8 256.3,195.9" fill="#ff7a00" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="183.7,158.2 216.4,177.1 216.4,214.8 183.7,195.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="259.8,110.1 292.5,129.0 259.8,147.9 227.2,129.0" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="256.3,204.2 223.6,223.1 223.6,260.8 256.3,241.9" fill="#12a150" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="183.7,204.2 216.4,223.1 216.4,260.8 183.7,241.9" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="220.0,133.1 252.7,152.0 220.0,170.9 187.3,152.0" fill="#ffffff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="256.3,250.2 223.6,269.1 223.6,306.8 256.3,287.9" fill="#1e5bd7" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="183.7,250.2 216.4,269.1 216.4,306.8 183.7,287.9" fill="#d7263d" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><polygon points="339.5,106.0 220.0,175.0 220.0,313.0 339.5,244.0" fill="#000" opacity=".12"/><polygon points="100.5,106.0 220.0,175.0 220.0,313.0 100.5,244.0" fill="#000" opacity=".28"/></svg>
+ </div>
+</header>
+<nav aria-label="Secciones"><div class="scroll">
+ <a href="#cubo">El cubo</a><a href="#retos">Retos en casa</a><a href="#trastea">Trastea</a><a href="#referentes">Referentes</a><a href="#test">¿Qué ingeniería?</a><a href="#sigue">Sigue</a>
+</div></nav>
+
+<style>
+#cubo .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 40px}
+.fact{background:var(--soft);border-radius:16px;padding:20px}
+.fact b{display:block;font-size:clamp(24px,3.6vw,34px);font-weight:800;line-height:1.1;margin-bottom:6px;overflow-wrap:anywhere}
+.fact:nth-child(1) b{color:var(--red)}.fact:nth-child(2) b{color:var(--blue)}.fact:nth-child(3) b{color:var(--green)}
+@media(max-width:760px){#cubo .facts{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0 28px}
+.notes div{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.notes code{font:800 20px Lexend,sans-serif;display:block}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}
+.alg{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;padding:4px 10px;border-radius:8px;margin:4px 6px 4px 0;font-size:15px;letter-spacing:.02em}
+.timer{position:sticky;top:76px;background:#121212;color:#fff;border-radius:20px;padding:24px;text-align:center}
+.timer .t{font-size:clamp(48px,9vw,72px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;margin:10px 0}
+.timer .t.ready{color:var(--green)}
+.timer button{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:600}
+#go{background:var(--yel);color:#121212;width:100%;font-size:18px}
+#mix{background:#2a2d35;color:#fff;margin-top:10px;width:100%}
+#scr{background:#1d2027;border-radius:10px;padding:12px;margin-top:16px;font-weight:600;font-size:17px;word-spacing:4px;min-height:52px}
+.best{color:#c9ced8;font-size:15px;margin-top:12px}
+.tip{background:var(--yel);color:#121212;border-radius:14px;padding:14px 16px;margin-top:20px;font-size:15px}
+</style>
+<section id="cubo" class="band">
+ <div class="in">
+  <h2>Resuelve tu cubo en 7 pasos</h2>
+  <p class="lead">El cubo lo inventó en 1974 Ernő Rubik, un profesor de diseño y arquitectura húngaro, para explicar a su alumnado cómo se mueven las piezas en el espacio. Tardó más de un mes en resolverlo él mismo.</p>
+  <div class="facts">
+   <div class="fact"><b>43 trillones</b>de posiciones posibles (43.252.003.274.489.856.000). Si probaras una por segundo, tardarías miles de veces la edad del universo.</div>
+   <div class="fact"><b>20 movimientos</b>bastan para resolver cualquier mezcla. Se demostró en 2010 con miles de ordenadores trabajando: lo llaman el «número de Dios».</div>
+   <div class="fact"><b>26 piezas</b>8 esquinas, 12 aristas y 6 centros que nunca cambian de sitio, sujetos a un eje con forma de cruz. Los centros te dicen de qué color es cada cara.</div>
+  </div>
+  <div class="cols">
+   <div>
+    <h3>Primero, el idioma del cubo</h3>
+    <p>Mira el cubo de frente. Cada letra es una cara que giras un cuarto de vuelta, en el sentido de las agujas del reloj como si la miraras de frente. Con apóstrofo (R') es al revés; con un 2 (U2), media vuelta.</p>
+    <div class="notes">
+     <div><code>R</code>derecha</div><div><code>L</code>izquierda</div><div><code>U</code>arriba</div><div><code>D</code>abajo</div><div><code>F</code>delante</div><div><code>R'</code>derecha, al revés</div>
+    </div>
+    <ol class="steps">
+     <li style="--c:var(--blue)"><div><h3>La cruz blanca</h3><p>Pon el centro blanco arriba y lleva las 4 aristas blancas a su sitio, de modo que su otro color coincida con el centro de al lado. Este paso se hace pensando, sin fórmulas: tómate tu tiempo.</p></div></li>
+     <li style="--c:var(--red)"><div><h3>Las esquinas blancas</h3><p>Da la vuelta al cubo (blanco abajo). Coloca una esquina blanca debajo de su hueco, en la capa de arriba, y repite hasta que entre bien:</p><span class="alg">R U R' U'</span></div></li>
+     <li style="--c:var(--green)"><div><h3>La segunda capa</h3><p>Busca arriba una arista sin amarillo, gira U hasta que su color frontal coincida con el centro y usa la fórmula según hacia dónde deba ir:</p><span class="alg">Derecha: U R U' R' U' F' U F</span><span class="alg">Izquierda: U' L' U L U F U' F'</span></div></li>
+     <li style="--c:var(--org)"><div><h3>La cruz amarilla</h3><p>Arriba verás un punto, una «L» o una línea amarilla. Pon la L arriba a la izquierda o la línea en horizontal, y aplica la fórmula hasta tener la cruz:</p><span class="alg">F R U R' U' F'</span></div></li>
+     <li style="--c:var(--yel)"><div><h3>Ordena la cruz amarilla</h3><p>Gira U hasta que dos aristas coincidan con sus centros. Pon una bien colocada detrás y otra a la derecha, y aplica:</p><span class="alg">R U R' U R U2 R'</span></div></li>
+     <li style="--c:var(--blue)"><div><h3>Coloca las esquinas amarillas</h3><p>Busca una esquina que ya esté en su sitio (aunque esté girada) y ponla delante a la derecha. Repite hasta que las 4 estén en su sitio:</p><span class="alg">U R U' L' U R' U' L</span></div></li>
+     <li style="--c:var(--red)"><div><h3>Gira las esquinas y ¡listo!</h3><p>Con amarillo arriba, pon una esquina mal girada delante a la derecha y repite la fórmula hasta que su amarillo mire arriba. Después gira solo U para traer la siguiente. A mitad de camino el cubo parecerá roto: tranquilidad, se arregla solo.</p><span class="alg">R' D' R D</span></div></li>
+    </ol>
+   </div>
+   <aside class="timer" aria-label="Cronómetro">
+    <h3>Tu cronómetro</h3>
+    <div class="t" id="t">0,00</div>
+    <button id="go">Empezar</button>
+    <button id="mix">Nueva mezcla</button>
+    <div id="scr" aria-live="polite"></div>
+    <div class="best">Mejor tiempo en este móvil: <span id="best">—</span></div>
+    <div class="tip">Reto: anota tu primer tiempo y mira cuánto lo bajas en un mes. Los cubos de llavero son más duros: alinea bien las capas antes de girar y no fuerces.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<style>
+#retos{background:var(--yel);color:#121212}
+#retos .lead{color:#3b3500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:#fff;color:#121212;border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.card .mat{font-size:14px;color:#4a4f59;margin-bottom:10px}
+.card .why{margin-top:auto;border-top:2px dashed #e1e1e1;padding-top:10px;font-size:15px}
+.card .why b{color:var(--blue)}
+</style>
+<section id="retos" class="band">
+ <div class="in">
+  <h2>Retos para construir en casa</h2>
+  <p class="lead">Así trabaja la gente que se dedica a la ingeniería: hay un problema, materiales limitados y muchas pruebas que fallan antes de que algo funcione. Hazlos con tu familia o con amistades y compitid.</p>
+  <div class="grid" id="retoGrid"></div>
+ </div>
+</section>
+
+<style>
+#trastea .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.link{display:block;text-decoration:none;background:var(--soft);border-radius:18px;padding:22px;border-left:8px solid var(--c);transition:transform .15s}
+.link:hover{transform:translateY(-3px)}
+.link h3{margin-bottom:6px}.link p{margin:0;color:var(--mute);font-size:15px}
+.link span{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--c)}
+</style>
+<section id="trastea" class="band">
+ <div class="in">
+  <h2>Webs para trastear</h2>
+  <p class="lead">Gratis y desde el móvil o el ordenador. Ninguna te pide pagar nada para empezar.</p>
+  <div class="grid" id="linkGrid"></div>
+ </div>
+</section>
+
+<style>
+#referentes{background:#121212;color:#fff}
+#referentes .lead{color:#c9ced8}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
+.p{background:#1f2229;border-radius:18px;padding:22px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.ini{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--c);color:#121212}
+.p h3{margin-bottom:2px}.p small{display:block;color:#aab0bb;margin-bottom:8px;font-size:14px}
+.p p{margin:0;font-size:15px;color:#e3e6ec}
+</style>
+<section id="referentes" class="band">
+ <div class="in">
+  <h2>Gente que inventó cosas</h2>
+  <p class="lead">Todas estas personas fueron alguna vez alumnas y alumnos de tu edad con curiosidad. No hace falta ser un genio: hace falta preguntarse cómo funcionan las cosas y no rendirse.</p>
+  <div class="who" id="who"></div>
+ </div>
+</section>
+
+<style>
+#test .box{background:var(--soft);border-radius:22px;padding:clamp(20px,4vw,36px);margin-top:24px;max-width:820px}
+.q{font-size:20px;font-weight:600;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.opts button:hover{border-color:var(--blue)}
+.bar{height:10px;background:var(--line);border-radius:99px;margin-bottom:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.res h3{font-size:clamp(26px,4vw,36px);color:var(--blue)}
+.res .again{margin-top:12px;min-height:48px;border:0;border-radius:12px;padding:10px 18px;background:var(--blue);color:#fff;font-weight:600}
+</style>
+<section id="test" class="band">
+ <div class="in">
+  <h2>¿Qué ingeniería va contigo?</h2>
+  <p class="lead">Cinco preguntas, sin respuestas buenas ni malas. Hay muchas más ingenierías de las que crees.</p>
+  <div class="box" id="quiz" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+#sigue{background:var(--green);color:#fff}
+#sigue .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#sigue .card h3{color:var(--green)}
+#sigue a.card{text-decoration:none}
+.msg{background:#fff;color:#121212;border-radius:22px;padding:clamp(22px,4vw,36px);margin-top:32px;font-size:18px;max-width:820px}
+.msg b{display:block;margin-top:10px;font-size:16px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section id="sigue" class="band">
+ <div class="in">
+  <h2>Y si te quedas con ganas de más</h2>
+  <div class="grid">
+   <a class="card" href="https://11defebrero.org" target="_blank" rel="noopener"><h3>11 de febrero</h3><p>Día Internacional de la Mujer y la Niña en la Ciencia. Por toda España hay charlas y actividades en colegios e institutos: pregunta en el tuyo.</p></a>
+   <a class="card" href="https://inspirasteam.net" target="_blank" rel="noopener"><h3>Inspira STEAM</h3><p>Programa en el que profesionales de la ciencia y la tecnología visitan clases durante varias sesiones, sobre todo para animar a las chicas.</p></a>
+   <div class="card"><h3>Semana de la Ciencia</h3><p>Cada noviembre universidades y museos abren laboratorios y talleres gratis. Busca la de tu comunidad y apúntate con tu familia.</p></div>
+   <a class="card" href="https://www.worldcubeassociation.org/competitions" target="_blank" rel="noopener"><h3>Competiciones de cubo</h3><p>Hay torneos oficiales de speedcubing en España abiertos a cualquiera, también principiantes. Mira si hay uno cerca.</p></a>
+  </div>
+  <div class="msg">
+   Gracias por escuchar y por preguntar. Nadie nace sabiendo resolver un cubo ni diseñar un puente: se aprende probando, equivocándose y volviendo a probar. Si algo de esto te ha picado la curiosidad, ya has empezado.
+   <b>Quien os dio la charla</b>
+  </div>
+ </div>
+</section>
+<footer>Hecho para el alumnado de 1º de ESO. Todos los enlaces llevan a webs gratuitas.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+const retos=[
+ ["Un puente de papel","10 folios, cinta adhesiva y dos libros separados 20 cm.","¿Cuántas monedas o qué peso aguanta tu puente antes de caer?","Doblar el papel en forma de tubo o acordeón lo hace muchísimo más fuerte. Es la misma idea de las vigas de los puentes de verdad."],
+ ["Salva el huevo","Un huevo crudo, papel, pajitas, globos, gomas… lo que encuentres.","Que el huevo sobreviva a una caída desde 2 metros (con permiso y en la calle, que se puede liar).","Es lo que hacen quienes diseñan airbags, cascos o las cápsulas que aterrizan en Marte: frenar el golpe poco a poco."],
+ ["Catapulta de palos","Palos de helado, gomas elásticas, una tapa de botella y bolitas de papel.","Llegar lo más lejos posible… y después acertar en un vaso.","Energía elástica que se convierte en movimiento. Cambiar el ángulo y la tensión es hacer ingeniería mecánica."],
+ ["Torre de espaguetis","20 espaguetis secos, 1 metro de cinta, 1 metro de cuerda y una nube de golosina.","La torre más alta que se sostenga sola con la nube en lo más alto. Tienes 18 minutos.","Los triángulos no se deforman y los cuadrados sí. Por eso hay triángulos en grúas, torres eléctricas y la Torre Eiffel."],
+ ["Bájale el tiempo al cubo","Tu cubo de llavero y el cronómetro de esta página.","Resuélvelo con los 7 pasos y luego intenta bajar tu tiempo cada semana.","Aprender fórmulas, detectar patrones y optimizar es justo lo que hacen los algoritmos que programan los ordenadores."],
+ ["Coche de globo","Un globo, una pajita, cartón, 4 tapones y 2 palillos de brocheta.","El coche que más distancia recorra solo con el aire del globo.","Acción y reacción: el aire sale hacia atrás y el coche va hacia delante. Igual que los motores de un cohete."]
+];
+$('#retoGrid').innerHTML=retos.map(r=>`<article class="card"><h3>${r[0]}</h3><div class="mat">${r[1]}</div><p><b>El reto:</b> ${r[2]}</p><div class="why"><b>La ingeniería que hay detrás:</b> ${r[3]}</div></article>`).join('');
+
+const links=[
+ ["PhET","Simulaciones en español de electricidad, fuerzas, luz o química. Monta circuitos sin quemar nada.","https://phet.colorado.edu/es/","phet.colorado.edu","var(--blue)"],
+ ["Scratch","Programa tu primer videojuego juntando bloques, sin escribir código. Del MIT.","https://scratch.mit.edu","scratch.mit.edu","var(--org)"],
+ ["Code.org","Retos cortos de programación con personajes de juegos que ya conoces.","https://code.org","code.org","var(--green)"],
+ ["NASA Eyes","Viaja por el sistema solar en 3D y sigue las naves que están ahora mismo en el espacio.","https://eyes.nasa.gov/apps/solar-system/","eyes.nasa.gov","var(--red)"],
+ ["Spot the Station","Te dice cuándo pasa la Estación Espacial Internacional por encima de tu casa. Se ve a simple vista.","https://spotthestation.nasa.gov","spotthestation.nasa.gov","var(--blue)"]
+];
+$('#linkGrid').innerHTML=links.map(l=>`<a class="link" style="--c:${l[4]}" href="${l[2]}" target="_blank" rel="noopener"><h3>${l[0]}</h3><p>${l[1]}</p><span>${l[3]} →</span></a>`).join('');
+
+const who=[
+ ["Ángela Ruiz Robles","Maestra e inventora · Galicia","En 1949 inventó una «enciclopedia mecánica» para que sus alumnos llevaran menos peso en la mochila. Es uno de los antepasados del libro electrónico.","var(--yel)"],
+ ["Leonardo Torres Quevedo","Ingeniero · Cantabria","Creó el Telekino, uno de los primeros mandos a distancia del mundo, una máquina que jugaba al ajedrez sola y el teleférico que aún cruza las cataratas del Niágara.","var(--org)"],
+ ["Elena García Armada","Ingeniera robótica · Madrid","Diseñó un exoesqueleto infantil que permite caminar a niñas y niños con enfermedades que les impiden hacerlo.","var(--green)"],
+ ["Pablo Álvarez","Ingeniero aeronáutico · León","Seleccionado en 2022 como astronauta de la Agencia Espacial Europea. Antes trabajó diseñando el rover que explorará Marte.","#8fb3ff"],
+ ["Sara García Alonso","Bióloga e investigadora · León","Investiga nuevos tratamientos contra el cáncer y es astronauta de reserva de la Agencia Espacial Europea.","#ff8fa0"],
+ ["Margarita Salas","Bioquímica · Asturias","Descubrió una proteína de un virus que permite copiar ADN. Su patente es la que más dinero ha dado al CSIC en toda su historia.","var(--yel)"],
+ ["Ernő Rubik","Arquitecto y profesor · Hungría","Inventó el cubo que tienes en el llavero como herramienta para enseñar a pensar en tres dimensiones.","var(--org)"]
+];
+const ini=n=>n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
+$('#who').innerHTML=who.map(w=>`<article class="p" style="--c:${w[3]}"><div class="ini">${ini(w[0])}</div><div><h3>${w[0]}</h3><small>${w[1]}</small><p>${w[2]}</p></div></article>`).join('');
+
+/* Test */
+const R={
+ aero:["Aeroespacial","Diseñarás aviones, satélites o cohetes. Lo tuyo es mirar hacia arriba y preguntarte cómo llegar más lejos."],
+ bio:["Biomédica","Crearás prótesis, aparatos médicos o exoesqueletos. Usarás la tecnología para cuidar a las personas."],
+ info:["Informática e IA","Programarás apps, videojuegos o inteligencias artificiales. Te encanta crear mundos y resolver puzles lógicos."],
+ amb:["Ambiental y energía","Diseñarás energías limpias y formas de cuidar el agua y el aire. Quieres un planeta mejor."],
+ civil:["Civil y de caminos","Construirás puentes, estadios, carreteras y ciudades. Te gusta ver tus ideas en grande, de verdad."],
+ robo:["Robótica e industrial","Diseñarás robots y máquinas que fabrican cosas. Disfrutas desmontando aparatos para ver qué tienen dentro."]
+};
+const Q=[
+ ["Una tarde libre, prefieres…",[["Montar algo con piezas o herramientas","robo"],["Jugar o crear un videojuego","info"],["Salir a la naturaleza","amb"],["Mirar el cielo o ver un documental del espacio","aero"]]],
+ ["Si pudieras inventar algo, sería…",[["Un robot que haga los deberes de casa","robo"],["Algo que ayude a alguien a curarse o moverse","bio"],["Un puente o un edificio espectacular","civil"],["Una forma de limpiar los océanos","amb"]]],
+ ["En clase lo que más te engancha es…",[["Las mates y los problemas de lógica","info"],["Biología y el cuerpo humano","bio"],["Tecnología y dibujo","civil"],["Física y cómo se mueven las cosas","aero"]]],
+ ["Te regalan un cubo de Rubik. Tú…",[["Busco el truco y las fórmulas","info"],["Lo desmonto para ver cómo gira por dentro","robo"],["Me fijo en su diseño y en su estructura","civil"],["Pienso a quién le podría ayudar a ejercitar la mente","bio"]]],
+ ["Te gustaría que tu trabajo…",[["Llegara al espacio","aero"],["Cambiara la vida de una persona","bio"],["Hiciera el planeta más sano","amb"],["Se viera desde lejos durante cien años","civil"]]]
+];
+let i=0,sc={};
+const quiz=$('#quiz');
+function show(){
+ if(i<Q.length){
+  const [q,o]=Q[i];
+  quiz.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${i+1}. ${q}</div><div class="opts">${o.map((x,k)=>`<button data-k="${x[1]}">${x[0]}</button>`).join('')}</div>`;
+ }else{
+  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
+  quiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><p>Tu ingeniería podría ser…</p><h3>${R[top][0]}</h3><p>${R[top][1]}</p><p>Seguramente te encajen varias: casi todos los proyectos de verdad mezclan varias ingenierías.</p><button class="again" id="again">Repetir el test</button></div>`;
+ }
+}
+quiz.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='again'){i=0;sc={};show();return}
+ sc[b.dataset.k]=(sc[b.dataset.k]||0)+1;i++;show();
+});
+show();
+
+/* Mezcla y cronómetro */
+const F=['R','L','U','D','F','B'],M=['',"'",'2'];
+function scramble(){
+ let out=[],last='';
+ while(out.length<20){const f=F[Math.random()*6|0];if(f===last)continue;last=f;out.push(f+M[Math.random()*3|0])}
+ $('#scr').textContent=out.join(' ');
+}
+const fmt=ms=>(ms/1000).toFixed(2).replace('.',',');
+let best=null;try{best=+localStorage.getItem('cuboBest')||null}catch(e){}
+const showBest=()=>$('#best').textContent=best?fmt(best)+' s':'—';
+showBest();scramble();
+let t0=0,run=false,raf=0;
+const tick=()=>{$('#t').textContent=fmt(performance.now()-t0);raf=requestAnimationFrame(tick)};
+$('#go').addEventListener('click',()=>{
+ if(!run){t0=performance.now();run=true;$('#go').textContent='Parar';$('#t').classList.add('ready');tick()}
+ else{cancelAnimationFrame(raf);run=false;const ms=performance.now()-t0;$('#t').textContent=fmt(ms);$('#t').classList.remove('ready');$('#go').textContent='Empezar';
+  if(!best||ms<best){best=ms;try{localStorage.setItem('cuboBest',ms)}catch(e){}showBest()}scramble()}
+});
+$('#mix').addEventListener('click',scramble);
+}
+</script>
+</body>
+</html>
