@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ingeniería en tu bolsillo</title>
-<meta name="claude:search" content="Página para alumnado de 1º de ESO que se abre desde un QR para despertar el interés por la ingeniería. Tiene un cubo de Rubik en 3D que se resuelve solo y se despieza, guía por capas, un resolvedor donde copias los colores de tu cubo y te da los giros, cronómetro, retos ilustrados, referentes en carrusel, una línea del tiempo de inventos para recorrer y un test de ingenierías. Estilo colorido inspirado en el cubo.">
+<meta name="claude:search" content="Página para alumnado de 1º de ESO que se abre desde un QR para despertar el interés por la ingeniería. Tiene un cubo de Rubik en 3D que se resuelve solo y se despieza, guía por capas, un resolvedor donde copias los colores de tu cubo y te da los giros, cronómetro, retos ilustrados, referentes en carrusel, una línea del tiempo de inventos para recorrer y un test de ingenierías. La línea del tiempo llega hasta la IA generativa. Estilo colorido inspirado en el cubo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
@@ -408,7 +408,7 @@ nav a.on{background:var(--blue);color:#fff}
 <section id="historia" class="band">
  <div class="in">
   <div class="th">
-   <div><h2>Viaje en el tiempo</h2><p class="lead">Desliza para recorrer 150 años de inventos, del primer teléfono al 5G. Toca un filtro para ver solo un tipo.</p></div>
+   <div><h2>Viaje en el tiempo</h2><p class="lead">Desliza para recorrer 150 años de inventos, del primer teléfono a la inteligencia artificial. Toca un filtro para ver solo un tipo.</p></div>
    <div class="bigyr" id="bigyr" aria-live="polite">1876</div>
   </div>
   <div class="fil" id="fil"><button data-f="all" aria-pressed="true">Todo</button><button data-f="t">Telecomunicaciones</button><button data-f="e">Espacio</button><button data-f="s">Hecho en España</button><button data-f="m">Mujeres inventoras</button></div>
@@ -699,7 +699,7 @@ function makeCube(el,o){
  scene.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(4,8,6);scene.add(dl);
  const root=new THREE.Group();scene.add(root);
  const body=new THREE.MeshLambertMaterial({color:0x111111}),box=new THREE.BoxGeometry(.96,.96,.96),pl=new THREE.PlaneGeometry(.8,.8);
- const mats={};for(const k in COL)mats[k]=new THREE.MeshLambertMaterial({color:COL[k]});
+ const PAL=o.col||COL,mats={};for(const k in PAL)mats[k]=new THREE.MeshLambertMaterial({color:PAL[k]});
  let cubies=[],fl=o.fl||null;
  function build(){
   cubies.forEach(c=>root.remove(c));cubies=[];
@@ -868,15 +868,15 @@ if(matchMedia('(max-width:760px)').matches){
 
 /* ---------- Escáner: resuelve tu cubo ---------- */
 const FACES=[
- ['F','Frente','Sujeta el cubo con el centro verde mirando hacia ti y el blanco arriba. Las tiras de colores alrededor te dicen qué cara queda a cada lado.',0,0],
- ['R','Derecha','Gira el cubo un cuarto hacia la izquierda: ahora te mira el centro rojo. El blanco sigue arriba.',0,-Math.PI/2],
- ['B','Detrás','Otro cuarto hacia la izquierda: te mira el centro azul. El blanco, siempre arriba.',0,Math.PI],
- ['L','Izquierda','Otro cuarto más: te mira el centro naranja. El blanco, arriba.',0,Math.PI/2],
- ['U','Arriba','Vuelve a poner el verde de frente e inclina el cubo hacia ti hasta ver la cara blanca. La fila de abajo es la que toca el verde.',Math.PI/2,0],
- ['D','Abajo','Con el verde de frente, inclina el cubo hacia atrás hasta ver la cara amarilla. La fila de arriba es la que toca el verde.',-Math.PI/2,0]
+ ['F','Frente','Sujeta el cubo con el centro verde mirando hacia ti y el amarillo arriba. Las tiras de colores alrededor te dicen qué cara queda a cada lado.',0,0],
+ ['R','Derecha','Gira el cubo un cuarto hacia la izquierda: ahora te mira el centro rojo. El amarillo sigue arriba.',0,-Math.PI/2],
+ ['B','Detrás','Otro cuarto hacia la izquierda: te mira el centro azul. El amarillo, siempre arriba.',0,Math.PI],
+ ['L','Izquierda','Otro cuarto más: te mira el centro naranja. El amarillo, arriba.',0,Math.PI/2],
+ ['U','Arriba','Vuelve a poner el verde de frente e inclina el cubo hacia ti hasta ver la cara amarilla. La fila de abajo es la que toca el verde.',Math.PI/2,0],
+ ['D','Abajo','Con el verde de frente, inclina el cubo hacia atrás hasta ver la cara blanca. La fila de arriba es la que toca el verde.',-Math.PI/2,0]
 ];
-const NAMEC={U:'Blanco',R:'Rojo',F:'Verde',D:'Amarillo',L:'Naranja',B:'Azul'};
-const CSS={U:'#ffffff',R:'#d7263d',F:'#12a150',D:'#ffd400',L:'#ff7a00',B:'#1e5bd7',X:'#3a3f4b'};
+const NAMEC={U:'Amarillo',R:'Rojo',F:'Verde',D:'Blanco',L:'Naranja',B:'Azul'};
+const CSS={U:'#ffd400',R:'#d7263d',F:'#12a150',D:'#ffffff',L:'#ff7a00',B:'#1e5bd7',X:'#3a3f4b'};
 const solvedFL=()=>'URFDLB'.split('').flatMap(f=>Array(9).fill(f));
 let fl=Array(54).fill('X');'URFDLB'.split('').forEach(f=>fl[OFF[f]+4]=f);
 let fi=0,pick='U',sol=[],si=0,dir=1,sc=null;
@@ -972,7 +972,7 @@ function clearSol(){sol=[];si=0;$('#play').hidden=true;$('#solq').innerHTML='';$
 const OPP={U:'D',D:'U',R:'L',L:'R',F:'B',B:'F'};
 const NB={F:'ULRD'.split(''),R:['U','F','B','D'],B:['U','R','L','D'],L:['U','B','F','D'],U:['B','L','R','F'],D:['F','L','R','B']};
 const low=c=>NAMEC[c].toLowerCase();
-const PLF={U:'blancas',R:'rojas',F:'verdes',D:'amarillas',L:'naranjas',B:'azules'};
+const PLF={U:'amarillas',R:'rojas',F:'verdes',D:'blancas',L:'naranjas',B:'azules'};
 /* Busca piezas imposibles en cuanto están completas */
 function issues(a){
  const out=[],seen={};
@@ -1035,7 +1035,7 @@ $('#pAuto').addEventListener('click',()=>{if(!sc)return;if(sc.busy()){sc.clear()
 renderEd();
 lazy($('#escaner'),()=>{
  warm();
- sc=makeCube($('#scCube'),{fl,dur:520});
+ sc=makeCube($('#scCube'),{fl,dur:520,col:{...COL,U:0xffd400,D:0xffffff}});
  if(!sc)return;
  sc.on(()=>{si+=dir;renderSol()},()=>{$('#pAuto').textContent='Ver todo'});
  sc.look(FACES[fi][3],FACES[fi][4]);
@@ -1063,6 +1063,7 @@ const IL={
  tower:`<path d="M62 94L80 14L98 94M67 72H93M72 50H88M67 72L88 50M93 72L72 50" fill="none" ${K}/><g fill="none" stroke="#d7263d" stroke-width="4" stroke-linecap="round"><path d="M104 22q10 10 0 20"/><path d="M114 14q18 18 0 36"/><path d="M56 22q-10 10 0 20"/><path d="M46 14q-18 18 0 36"/></g>${TB(130,86,20)}5G</text>`,
  exo:`<circle cx="80" cy="20" r="10" fill="#fff" ${K}/><path d="M80 30V60M80 38L64 52M80 38L96 52M80 60L70 92M80 60L90 92" fill="none" ${K}/><g fill="none" stroke="#1e5bd7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M72 34H88V62H72z"/><path d="M73 62L66 90M87 62L94 90"/></g><circle cx="69" cy="77" r="4" fill="#ffd400" stroke="#121212"/><circle cx="91" cy="77" r="4" fill="#ffd400" stroke="#121212"/>`,
  helmet:`<g fill="#fff">${[[20,20],[140,14],[150,70],[16,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g><circle cx="80" cy="46" r="34" fill="#fff" ${K}/><rect x="56" y="30" width="48" height="30" rx="14" fill="#1e5bd7" ${K}/><path d="M64 38q8-6 16 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M48 80h64l8 16H40z" fill="#fff" ${K}/>`,
+ ai:`<path d="M22 16h92a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10H62L44 88V72H22a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10z" fill="#fff" ${K}/>${TB(68,55,28)}IA</text><path d="M142 14l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd400" ${K}/><path d="M136 58l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#1e5bd7" stroke="#121212" stroke-width="1.5"/>`,
  bulb:`<path d="M80 10a26 26 0 0 1 16 46v10H64V56A26 26 0 0 1 80 10z" fill="#fff" ${K}/><rect x="66" y="68" width="28" height="12" rx="3" fill="#3a3f4b" ${K}/><path d="M80 26v20M70 36h20" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linecap="round"><path d="M40 34H28M132 34H120M50 12l-8-8M110 12l8-8"/></g>`
 };
 const EV=[
@@ -1084,6 +1085,7 @@ const EV=[
  ["2019","El 5G en España","Se encienden las primeras redes 5G comerciales del país: más velocidad y menos espera.","ts","tower","#ffe1c2"],
  ["2021","Un exoesqueleto para peques","El exoesqueleto infantil de Elena García Armada recibe el visto bueno para usarse en hospitales de toda Europa.","sm","exo","#d2f2df"],
  ["2022","Astronautas de León","Pablo Álvarez y Sara García, seleccionados por la Agencia Espacial Europea.","esm","helmet","#1d2a5c"],
+ ["2022","La IA generativa","Llegan al gran público los asistentes de inteligencia artificial que escriben, dibujan y programan a partir de lo que les pides. Funcionan gracias a enormes centros de datos y a las redes que los conectan.","t","ai","#e3d7ff"],
  ["¿Y ahora?","Tu turno","El siguiente invento de esta línea del tiempo puede ser el tuyo. ¿Qué te gustaría arreglar del mundo?","you","bulb","#ffd400"]
 ];
 const TAGN={t:'Telecomunicaciones',e:'Espacio',s:'Hecho en España',m:'Mujeres inventoras'};
